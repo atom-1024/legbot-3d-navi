@@ -1,0 +1,35 @@
+<launch>
+  <!-- Navigate with a tomogram already stored in PCT_planner/src/tomogram.
+       This runtime path does not require Open3D, CuPy, or CUDA. -->
+  <arg name="local_planner" default="scan" doc="scan or ego"/>
+  <arg name="scene" default="Building"/>
+  <arg name="tomogram" default="building2_9"/>
+  <arg name="start_x" default="-5.5"/>
+  <arg name="start_y" default="6.0"/>
+  <arg name="start_z" default="0.5"/>
+  <arg name="goal_x" default="2.0"/>
+  <arg name="goal_y" default="-3.0"/>
+  <arg name="goal_z" default="4.5"/>
+  <arg name="rviz" default="true"/>
+  <arg name="enable_collision_check" default="true"/>
+
+  <include file="$(find legbot_bringup)/launch/local_planners.launch">
+    <arg name="local_planner" value="$(arg local_planner)"/>
+    <arg name="enable_collision_check" value="$(arg enable_collision_check)"/>
+  </include>
+
+  <include file="$(find legbot_bringup)/launch/pct_plan.launch">
+    <arg name="scene" value="$(arg scene)"/>
+    <arg name="tomogram" value="$(arg tomogram)"/>
+    <arg name="start_x" value="$(arg start_x)"/>
+    <arg name="start_y" value="$(arg start_y)"/>
+    <arg name="start_z" value="$(arg start_z)"/>
+    <arg name="goal_x" value="$(arg goal_x)"/>
+    <arg name="goal_y" value="$(arg goal_y)"/>
+    <arg name="goal_z" value="$(arg goal_z)"/>
+  </include>
+
+  <group if="$(arg rviz)">
+    <include file="$(find legbot_bringup)/launch/visualization.launch"/>
+  </group>
+</launch>

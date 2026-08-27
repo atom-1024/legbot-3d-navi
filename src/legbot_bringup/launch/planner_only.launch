@@ -1,0 +1,30 @@
+<launch>
+  <!-- Keep Gazebo offline and resolve every world model locally. -->
+  <env name="GAZEBO_MODEL_DATABASE_URI" value=""/>
+  <env name="GAZEBO_MODEL_PATH" value="$(find unitree_gazebo)/models:/usr/share/gazebo-11/models"/>
+
+  <arg name="local_planner" default="scan" doc="scan or ego"/>
+  <arg name="scene" default="Building"/>
+  <arg name="gui" default="true"/>
+  <arg name="rviz" default="true"/>
+  <arg name="enable_collision_check" default="true"/>
+
+  <!-- Planner-output mode: deliberately excludes junior_ctrl/LibTorch. -->
+  <include file="$(find legbot_bringup)/launch/simulation.launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="publish_ground_truth" value="true"/>
+  </include>
+
+  <include file="$(find legbot_bringup)/launch/pct_plan.launch">
+    <arg name="scene" value="$(arg scene)"/>
+  </include>
+
+  <include file="$(find legbot_bringup)/launch/local_planners.launch">
+    <arg name="local_planner" value="$(arg local_planner)"/>
+    <arg name="enable_collision_check" value="$(arg enable_collision_check)"/>
+  </include>
+
+  <group if="$(arg rviz)">
+    <include file="$(find legbot_bringup)/launch/visualization.launch"/>
+  </group>
+</launch>
